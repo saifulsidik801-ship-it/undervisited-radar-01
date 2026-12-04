@@ -32,8 +32,12 @@ import math
 import os
 import sys
 
-INPUT_DIR = os.environ.get("INPUT_DIR", "/input")
-OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/output")
+INPUT_DIR = os.environ.get(
+    "MAKEFUN_INPUT_DIR", os.environ.get("INPUT_DIR", "/input")
+)
+OUTPUT_DIR = os.environ.get(
+    "MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output")
+)
 
 ELIGIBLE_MAX = 25000
 BREAKOUT_LINE = 100000
