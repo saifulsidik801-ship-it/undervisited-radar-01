@@ -16,7 +16,7 @@ pass 100,000 visits within the 30 days after the snapshot, to
 ## How it works
 
 Fitted and validated on the kit's 12 practice snapshots (kit-checker
-scores: total DCG 9.04/13, 10 of 13 cases pass, ex1 scores 1.0):
+scores: total DCG 9.36/13, 10 of 13 cases pass, ex1 scores 1.0):
 
 1. **Trend, trusted by smoothness.** Per game, a log-linear trend is fit
    to its nonzero daily visits. The raw slope is noisy, so the effective
@@ -27,7 +27,7 @@ scores: total DCG 9.04/13, 10 of 13 cases pass, ex1 scores 1.0):
    the practice data that is a one-day spike that fades, not a breakout)
    and half the regression-fitted level at day 14.
 3. **30-day projection.** Forward visits are projected at the effective
-   slope; a game qualifies when projected total visits reach 120,000
+   slope; a game qualifies when projected total visits reach 110,000
    (above the 100,000 breakout line, paying for projection noise).
 4. **Staying power.** Score = projection * (1 + 6 * favorites share) *
    session factor, so favorites and session length break ties toward
@@ -46,7 +46,7 @@ scores: total DCG 9.04/13, 10 of 13 cases pass, ex1 scores 1.0):
 | Variant | Idea | Total DCG | Passed |
 | --- | --- | --- | --- |
 | V1 | Plain trend + projection, raw slope capped 0.12 | 7.11 | 7/13 |
-| **V2 (this entry)** | R^2-weighted slope, mixed level, calibrated list | **9.04** | **10/13** |
+| **V2 (this entry)** | R^2-weighted slope, mixed level, calibrated list | **9.36** | **10/13** |
 | V3 | V2 but stricter (qualify 160k, max 8 picks) | 8.21 | 10/13 |
 
 ## Limits

@@ -1,17 +1,17 @@
 """Undervisited Radar: rank the next Roblox breakout.
 
-Model (fitted on the kit's 12 practice snapshots, total DCG 8.05/12,
-10/12 passed at the 0.4 bar; all 3 no-breakout weeks answered empty):
+Model (fitted on the kit's 12 practice snapshots, total DCG 9.36/13,
+10/13 passed at the 0.4 bar; all 3 no-breakout weeks answered empty):
 
 - Per game, fit a log-linear trend to its nonzero daily visits. The raw
   slope is noisy, so it is trusted only as far as the fit is smooth:
-  effective slope = slope * R^2^1.5, capped at +0.25/day.
+  effective slope = slope * R^2^1.75, capped at +0.25/day.
 - Recent level = 0.5 * (spike-trimmed mean of the last 7 days) + 0.5 *
   (regression-fitted level at day 14). Trimming drops a single-day spike
   (max > 2.5x the median), which in the practice data is a spike that
   fades within days, not a breakout.
 - Project 30 days forward at the effective slope; a game qualifies when
-  projected total visits reach 120,000 (above the 100,000 breakout line,
+  projected total visits reach 110,000 (above the 100,000 breakout line,
   to pay for projection noise).
 - Score = projection * (1 + 6*favorites share) * session factor, so
   staying power (favorites, session length) breaks ties toward games
@@ -41,10 +41,10 @@ OUTPUT_DIR = os.environ.get(
 
 ELIGIBLE_MAX = 25000
 BREAKOUT_LINE = 100000
-QUALIFY_LINE = 120000
+QUALIFY_LINE = 110000
 GROWTH_CAP = 0.25
 GROWTH_FLOOR = -0.02
-R2_EXPONENT = 1.5
+R2_EXPONENT = 1.75
 FAV_WEIGHT = 6.0
 SESSION_WEIGHT = 0.15
 NO_BREAKOUT_EST_SLOPE = -1200.0
